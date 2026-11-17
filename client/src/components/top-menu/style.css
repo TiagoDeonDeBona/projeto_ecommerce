@@ -1,0 +1,172 @@
+.top-menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    width: 100%;
+    min-height: 100px;
+    padding: 1rem 2.5rem;
+
+    background-color: #0d1016;
+    color: white;
+
+    box-sizing: border-box;
+}
+
+.logo-top-menu {
+    width: 175px;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 200px;
+    height: 50px;
+
+    background-color: white;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.search-bar .p-inputtext {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    padding: 0 1.25rem;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    font-size: 1.1rem;
+}
+
+.search-bar .p-inputtext:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.search-bar .p-button {
+    width: 60px;
+    height: 100%;
+    flex-shrink: 0;
+
+    background-color: white;
+    color: #ff6500;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.search-bar .p-button .pi {
+    font-size: 1.5rem;
+}
+
+.search-bar .p-button:hover {
+    background-color: #f5f5f5;
+    color: #ff6500;
+}
+
+.top-menu-account {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.account-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 2px solid #48505d;
+    border-radius: 50%;
+
+    color: white;
+}
+
+.account-icon .pi {
+    font-size: 1.4rem;
+}
+
+.account-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.account-links a {
+    color: white;
+    text-decoration: underline;
+}
+
+.account-links a:hover {
+    color: #ff6500;
+}
+
+.top-menu-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    color: white;
+    text-decoration: none;
+}
+
+.top-menu-icon .pi {
+    font-size: 1.6rem;
+}
+
+.top-menu-icon:hover {
+    color: #ff6500;
+}
+
+@media (max-width: 950px) {
+    .top-menu {
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .logo-top-menu {
+        width: 145px;
+    }
+
+    .search-bar {
+        order: 10;
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-menu {
+        gap: 0.75rem;
+    }
+
+    .logo-top-menu {
+        width: 120px;
+    }
+
+    .account-links {
+        display: none;
+    }
+
+    .top-menu-icon .pi {
+        font-size: 1.3rem;
+    }
+}

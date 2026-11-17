@@ -1,7 +1,12 @@
+import { Button } from "primereact/button";
+import { TopMenu } from "@/components/top-menu"; 
+import "./style.css"
+
 export const HomePage = () => {
   return (
-    <>
-      <h1>Bem-vindo à Página Inicial</h1>
-    </>
-  );
+        <div>
+            <TopMenu />
+            
+        </div>
+    );
 };

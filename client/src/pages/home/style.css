@@ -1,0 +1,10 @@
+.top-menu {
+    background-color: #111111;
+    color: white;
+    width: 100vw;
+    border: 1px solid green;
+}
+
+.logo-top-menu {
+    width: 10rem;
+}

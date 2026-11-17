@@ -37,7 +37,7 @@ public class PedidoDTO {
     private LocalDateTime dataPedido;
     private BigDecimal valorFrete;
     private EnderecoPedidoDTO enderecoPedido;
-    
+
     @NotEmpty // exige um item para ter o pedido
     @Valid // valida os objetos que estao dentro da lista
     private List<ItemPedidoDTO> itemPedido = new ArrayList<>();
