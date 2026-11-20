@@ -19,4 +19,9 @@ public class CategoryDTO {
     @Size(min = 2, max = 100)
     private String name;
 
+    @NotBlank
+    @Size(max = 200)
+    private String iconUrl;
+
+
 }

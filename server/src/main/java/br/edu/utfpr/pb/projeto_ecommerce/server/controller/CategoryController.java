@@ -27,20 +27,6 @@ public class CategoryController {
         this.categoryService = categoryService;
     }
 
-    @PostMapping
-    public ResponseEntity<GenericResponse> save(@RequestBody @Valid CategoryDTO categoryDTO){
-        this.categoryService.save(categoryMapper.toEntity(categoryDTO));
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(new GenericResponse("Categoria salva com sucesso."));
-    }
-
-    @PutMapping
-    public ResponseEntity<GenericResponse> update(@RequestBody @Valid CategoryDTO categoryDTO){
-        this.categoryService.save(categoryMapper.toEntity(categoryDTO));
-
-        return ResponseEntity.status(HttpStatus.OK).body(new GenericResponse("Categoria alterada com sucesso."));
-    }
-
     @GetMapping
     public ResponseEntity<List<CategoryDTO>> findAll(){
         return ResponseEntity.ok(

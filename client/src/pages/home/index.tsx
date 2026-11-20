@@ -1,12 +1,16 @@
-import { Button } from "primereact/button";
 import { TopMenu } from "@/components/top-menu"; 
+import { Banners } from "@/components/banners";
 import "./style.css"
+import { CategorySection } from "@/components/category-section";
 
 export const HomePage = () => {
   return (
-        <div>
+        <body>
             <TopMenu />
-            
-        </div>
+            <main className="content-home">
+                <Banners />
+                <CategorySection />
+            </main>
+        </body>
     );
 };

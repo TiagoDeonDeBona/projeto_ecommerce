@@ -1,0 +1,61 @@
+.banners {
+    width: 100%;
+    padding: 1.5rem 0;
+    box-sizing: border-box;
+}
+
+.banners .p-carousel {
+    width: 100%;
+}
+
+.banners .p-carousel-item {
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+}
+
+.banner-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1.25rem;
+}
+
+.banners .p-carousel-prev,
+.banners .p-carousel-next {
+    background-color: #ffffff;
+    color: #ff6500;
+
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.banners .p-carousel-prev:hover,
+.banners .p-carousel-next:hover {
+    background-color: #ff6500;
+    color: white;
+}
+
+@media (max-width: 900px) {
+    .banners {
+        padding: 1rem 0;
+    }
+
+    .banners .p-carousel-item {
+        padding: 0 0.25rem;
+    }
+
+    .banner-image {
+        border-radius: 0.75rem;
+    }
+
+    .banners .p-carousel-prev,
+    .banners .p-carousel-next {
+        width: 2rem;
+        height: 2rem;
+    }
+}

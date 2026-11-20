@@ -26,6 +26,11 @@ public class Category {
     @Column(length = 100, nullable = false, unique = true)
     private String name;
 
+    @NotBlank
+    @Size(max = 200)
+    @Column(length = 200, nullable = false)
+    private String iconUrl;
+
     // por mais que nao tenha nenhuma interface herdando diretamente a classe
     // todas classes herdam a classe Object e a classe object tem o metodo equals
     // estamos trocando a predefiniçãoa dessa função para reconhecer 2 categorias iguais

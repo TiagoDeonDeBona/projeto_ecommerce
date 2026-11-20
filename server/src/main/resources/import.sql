@@ -1,8 +1,10 @@
-insert into tb_category (name) values ('Informática');
-insert into tb_category (name) values ('UD');
-insert into tb_category (name) values ('Cozinha');
-insert into tb_category (name) values ('Móveis');
-insert into tb_category (name) values ('Eletrônico');
+INSERT INTO tb_category (name, icon_url) VALUES ('Games', '/assets/categories/games.svg');
+INSERT INTO tb_category (name, icon_url) VALUES ('Memória RAM', '/assets/categories/memoria-ram.svg');
+INSERT INTO tb_category (name, icon_url) VALUES ('Notebooks', '/assets/categories/notebook.svg');
+INSERT INTO tb_category (name, icon_url) VALUES ('Placas de Vídeo', '/assets/categories/placa-de-video.svg');
+INSERT INTO tb_category (name, icon_url) VALUES ('Placas-Mãe', '/assets/categories/placa-mae.svg');
+INSERT INTO tb_category (name, icon_url) VALUES ('SSD', '/assets/categories/ssd.svg');
+
 
 insert into tb_product(name, description, price, category_id) values ( 'Notebook Arus 15.6','Notebook Arus 15.6 Core I7, 16Gb Ram...',2449.0,1);
 insert into tb_product(name, description, price, category_id) values ( 'Monitor 27pol','Monitor Gamer 27pol 144Hz, 1ms',1129.99,1);

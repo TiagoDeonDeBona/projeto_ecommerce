@@ -1,0 +1,106 @@
+
+/* Área completa das categorias */
+.category-section {
+    width: 100%;
+    padding: 1rem 1.5rem 2rem;
+    background-color: #f2f3f4;
+    box-sizing: border-box;
+}
+
+/* Carousel ocupa toda a largura disponível */
+.category-section .p-carousel {
+    width: 100%;
+}
+
+/* Container que agrupa os itens e as setas */
+.category-section .p-carousel-container {
+    position: relative;
+}
+
+/* Espaçamento entre as categorias */
+.category-section .p-carousel-item {
+    padding: 0 0.75rem;
+    box-sizing: border-box;
+}
+
+/* Cada categoria individual */
+.category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    width: 100%;
+    text-align: center;
+}
+
+/* Imagem circular azul */
+.category-item img {
+    display: block;
+    width: 100px;
+    height: 100px;
+    padding: 2rem;
+    background-color: #00549e;
+    border-radius: 50%;
+    object-fit: contain;
+    box-sizing: border-box;
+}
+
+/* Nome da categoria */
+.category-item span {
+    display: block;
+    max-width: 220px;
+    color: #42454b;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+/* Posicionamento das setas */
+.category-section .p-carousel-prev {
+    left: 0;
+}
+
+.category-section .p-carousel-next {
+    right: 0;
+}
+
+/* Efeito ao passar o mouse nas categorias */
+.category-item img {
+    transition: transform 0.2s ease;
+}
+
+.category-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Telas menores */
+@media (max-width: 900px) {
+    .category-section {
+        padding: 2rem 0.75rem;
+    }
+
+    .category-item img {
+        width: 100px;
+        height: 100px;
+        padding: 1.75rem;
+    }
+
+    .category-item span {
+        font-size: 1rem;
+    }
+
+    .category-section .p-carousel-prev,
+    .category-section .p-carousel-next {
+        top: 50px;
+        width: 32px;
+        height: 32px;
+    }
+}
+
+.category-section .p-carousel-prev-icon,
+.category-section .p-carousel-next-icon {
+    width: 20px;
+    height: 20px;
+}
