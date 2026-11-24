@@ -1,4 +1,4 @@
-import type { ICategory, IResponse } from "@/commons/types";
+import type { IResponse } from "@/commons/types";
 import { api } from "@/lib/axios";
 
 // URL que vamos receber os dados

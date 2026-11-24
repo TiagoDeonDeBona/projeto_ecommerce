@@ -25,12 +25,16 @@ public class ProductDTO {
     private String name;
 
     @NotBlank
-    @Size(min = 2, max = 255)
+    @Size(min = 2, max = 2000)
     private String description;
 
     @NotNull
     @Positive
     private BigDecimal price;
+
+    @NotBlank
+    @Size(max = 200)
+    private String imageUrl;
 
     private CategoryDTO category;
 }

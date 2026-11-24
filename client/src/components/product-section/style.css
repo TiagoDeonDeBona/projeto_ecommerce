@@ -1,0 +1,117 @@
+
+/* Seção de produtos recomendados */
+.product-section {
+    width: 100%;
+    padding: 1.5rem 1.25rem 2rem;
+    background-color: #f2f3f4;
+    box-sizing: border-box;
+}
+
+/* Título da seção */
+.product-section-title {
+    margin: 0 0 1rem 0.3rem;
+    color: #30343b;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+/* Carousel ocupa toda a largura disponível */
+.product-section .p-carousel {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Evita criar uma barra de rolagem horizontal */
+.product-section .p-carousel-content {
+    overflow: visible;
+}
+
+/* Container responsável pelas setas e produtos */
+.product-section .p-carousel-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Área visível dos produtos */
+.product-section .p-carousel-items-content {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Espaçamento entre os ProductCards */
+.product-section .p-carousel-item {
+    padding: 0 0.3rem;
+    box-sizing: border-box;
+}
+
+/* Setas pequenas do Carousel */
+.product-section .p-carousel-prev,
+.product-section .p-carousel-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    flex-shrink: 0;
+
+    background-color: #ffffff;
+    color: #7b828a;
+    border: none;
+    border-radius: 50%;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Seta da esquerda */
+.product-section .p-carousel-prev {
+    left: -12px;
+}
+
+/* Seta da direita */
+.product-section .p-carousel-next {
+    right: -12px;
+}
+
+/* Tamanho do desenho das setas */
+.product-section .p-carousel-prev-icon,
+.product-section .p-carousel-next-icon {
+    width: 12px;
+    height: 12px;
+}
+
+/* Efeito ao passar o mouse */
+.product-section .p-carousel-prev:hover,
+.product-section .p-carousel-next:hover {
+    background-color: #ffffff;
+    color: #00549e;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .product-section {
+        padding: 1.5rem 0.75rem;
+    }
+
+    .product-section-title {
+        font-size: 1.2rem;
+    }
+
+    .product-section .p-carousel-prev,
+    .product-section .p-carousel-next {
+        width: 26px;
+        height: 26px;
+    }
+}

@@ -1,8 +1,4 @@
 #root {
   width: 100%;
-  text-align: center;
-}
-
-body {
-  border: 1px solid red;
+  min-width: 0;
 }

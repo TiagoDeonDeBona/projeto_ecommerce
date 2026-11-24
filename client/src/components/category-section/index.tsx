@@ -3,6 +3,7 @@ import CategoryService from "@/services/category-service"
 import type { ICategory } from "@/commons/types";
 import { Carousel } from "primereact/carousel"
 import "./style.css"
+import { Link } from "react-router-dom";
 
 export const CategorySection = () => {
   /*
@@ -69,10 +70,12 @@ export const CategorySection = () => {
 
   const categoryTemplate = (category: ICategory) => {
     return (
-      <div className="category-item">
-        <img src={category.iconUrl} alt={category.name} />
-        <span>{category.name}</span>
-      </div>
+      <Link to={`/category/${category.id}`}>
+        <div className="category-item">
+          <img src={category.iconUrl} alt={category.name} />
+          <span>{category.name}</span>
+        </div>
+      </Link>
     )
   }
 

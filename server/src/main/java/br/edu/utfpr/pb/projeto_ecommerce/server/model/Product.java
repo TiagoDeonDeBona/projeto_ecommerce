@@ -30,8 +30,8 @@ public class Product {
     private String name;
 
     @NotBlank
-    @Size(min = 2, max = 255)
-    @Column(length = 100)
+    @Size(min = 2, max = 2000)
+    @Column(length = 2000, nullable = false)
     private String description;
 
     @NotNull
@@ -43,6 +43,11 @@ public class Product {
     // e o referencedColmnName id é a coluna da model user que vai se relacionar
     @JoinColumn(name = "category_id", referencedColumnName = "id")
     private Category category;
+
+    @NotBlank
+    @Size(max = 200)
+    @Column(length = 200, nullable = false)
+    private String imageUrl;
 
     @Override
     public boolean equals(Object o) {

@@ -13,9 +13,17 @@ const categoria: ICategory = {
     name: "Games"
 };
 */
-export  interface  ICategory {
+export interface  ICategory {
     id?:  number;
     name:  string;
     iconUrl: string
 }
 
+export interface IProduct {
+  id?: number;
+  name: string;
+  description: string;
+  price: number;
+  category: ICategory;
+  imageUrl: string
+}

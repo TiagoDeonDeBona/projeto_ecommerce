@@ -1,0 +1,103 @@
+
+.footer {
+    width: 100%;
+    background-color: #101010;
+    color: #ffffff;
+    padding: 2.5rem 1rem;
+    box-sizing: border-box;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+
+    max-width: 1200px;
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+/* Logo */
+.footer-logo {
+    width: 230px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Informações institucionais */
+.footer-info h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.footer-info p {
+    margin: 0.3rem 0;
+    color: #b9b9b9;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* Atendimento */
+.footer-atendimento {
+    margin-top: 0.5rem;
+}
+
+.footer-atendimento h3 {
+    margin: 0 0 0.75rem;
+    color: #ff6500;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.footer-atendimento p {
+    margin: 0.3rem 0;
+    color: #b9b9b9;
+    font-size: 0.8rem;
+}
+
+.footer-atendimento .footer-horario {
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Créditos */
+.footer-creditos {
+    width: 100%;
+    padding-top: 1.25rem;
+    border-top: 1px solid #303030;
+}
+
+.footer-creditos p {
+    margin: 0;
+    color: #b9b9b9;
+    font-size: 0.85rem;
+}
+
+.footer-creditos strong {
+    color: #ff6500;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .footer {
+        padding: 2rem 1rem;
+    }
+
+    .footer-logo {
+        width: 180px;
+    }
+
+    .footer-info h2 {
+        font-size: 0.9rem;
+    }
+
+    .footer-info p,
+    .footer-atendimento p,
+    .footer-creditos p {
+        font-size: 0.75rem;
+    }
+}

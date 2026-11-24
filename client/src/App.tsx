@@ -1,11 +1,11 @@
 import './App.css'
-import { HomePage } from './pages/home'
+import { AppRoutes } from './routes/app-routes'
 
 function App() {
 
   return (
     <>
-      <HomePage />
+      <AppRoutes />
     </>
   )
 }

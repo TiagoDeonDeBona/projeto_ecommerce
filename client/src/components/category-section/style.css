@@ -7,6 +7,10 @@
     box-sizing: border-box;
 }
 
+.category-section a {
+    text-decoration: none;
+}
+
 /* Carousel ocupa toda a largura disponível */
 .category-section .p-carousel {
     width: 100%;
