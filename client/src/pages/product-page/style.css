@@ -1,4 +1,3 @@
-
 /* Fundo da página */
 .product-page {
     width: 100%;
@@ -292,6 +291,39 @@
     border-radius: 12px;
     text-align: center;
     color: #42464d;
+}
+
+
+.product-page-quantity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.product-page-quantity button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+    color: #333;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.product-page-quantity button:hover:not(:disabled) {
+    border-color: #ff6500;
+    color: #ff6500;
+}
+
+.product-page-quantity button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.product-page-quantity span {
+    font-weight: 600;
 }
 
 /* Responsividade */

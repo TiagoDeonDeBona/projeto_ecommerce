@@ -7,14 +7,16 @@ import "primereact/resources/primereact.min.css"; //core css
 import { PrimeReactProvider } from "primereact/api";
 import 'primeicons/primeicons.css';
 import 'primeflex/primeflex.css';
-
+import { CartProvider } from '@/context/CartContext.tsx';
 import { BrowserRouter } from "react-router-dom";
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <PrimeReactProvider>
-        <App />
+        <CartProvider>
+          <App />
+        </CartProvider>
       </PrimeReactProvider>
     </BrowserRouter>
   </StrictMode>,

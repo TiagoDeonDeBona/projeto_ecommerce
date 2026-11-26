@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
+// useRef
 import { Link, useParams } from "react-router-dom";
 import ProductService from "@/services/product-service";
 import type { IProduct } from "@/commons/types";
 import './style.css'
+import { useCart } from "@/context/hooks/use-cart";
+import { Toast } from "primereact/toast";
 
 export const ProductPage = () => {
   // useParams serve para identificar qual produto eu to clicando
@@ -13,6 +16,10 @@ export const ProductPage = () => {
   const { id } = useParams();
   // aqui vamos dizer para o useState que ele vai receber produtos ou valores null
   // começa como null porque na home nao receberemos nenhum produto filtrado
+  const { cart, addToCart } = useCart();
+
+  const toast = useRef<Toast>(null);
+  const [quantity, setQuantity] = useState<number>(1);
   const [product, setProduct] = useState<IProduct | null>(null);
   const [message, setMessage] = useState("Carregando produto...");
 
@@ -43,8 +50,41 @@ export const ProductPage = () => {
     loadProducts();
   }, [id])
 
+  const handleAddToCart = () => {
+    if (!product) {
+      return; // verifica se é null porque nosso addToCart
+    } // exige um IProduct e o IProduct pode ser null inicialmente entaoverificamos
+
+    // verificaremos se o produto ja existe no carrinho
+    // caso encontrar retorna true caso nao retorna false
+    const existingProduct = cart.some(
+      item => item.product.id === product.id
+    );
+
+    addToCart(product, quantity);
+
+    if (existingProduct) {
+      toast.current?.show({
+        severity: "info",
+        summary: "Quantidade atualizada!",
+        detail: "Mais unidades foram adicionadas ao carrinho.",
+        life: 3000
+      });
+    } else {
+      // aqui o ? é para mostrarmos somente quando o toast.current for null ou undefined
+      toast.current?.show({
+        severity: "success", // define o tipo e aparencia da notificacao
+        summary: "Produto adicionado!", // define titulo
+        detail: "O produto foi adicionado ao carrinho com sucesso.", // define a mensagem complementar
+        life: 3000 // tempo de exibicao em milisegundos
+      });
+    }
+  }
+
   return (
     <div className="product-page">
+
+      <Toast ref={toast} />
 
       <div className="product-page-container">
 
@@ -130,6 +170,32 @@ export const ProductPage = () => {
                 })}
               </strong>
 
+              {/* Seletor de quantidade */}
+              <div className="product-page-quantity">
+
+                <span>Quantidade:</span>
+
+                <button
+                  type="button"
+                  onClick={() => setQuantity(quantity - 1)}
+                  disabled={quantity <= 1}
+                >
+                  -
+                </button>
+
+                <span>{quantity}</span>
+
+                <button
+                  type="button"
+                  onClick={() => setQuantity(quantity + 1)}
+                >
+                  +
+                </button>
+
+              </div>
+
+              <div className="purchase-divider"></div>
+
               <div className="purchase-divider"></div>
 
               {/* CEP ilustrativo */}
@@ -175,7 +241,7 @@ export const ProductPage = () => {
                 <button
                   type="button"
                   className="purchase-cart"
-                  disabled
+                  onClick={handleAddToCart}
                 >
                   <i className="pi pi-shopping-cart"></i>
                   Adicionar ao carrinho

@@ -13,17 +13,53 @@ const categoria: ICategory = {
     name: "Games"
 };
 */
-export interface  ICategory {
-    id?:  number;
-    name:  string;
+export interface ICategory {
+    id?: number;
+    name: string;
     iconUrl: string
 }
 
 export interface IProduct {
-  id?: number;
-  name: string;
-  description: string;
-  price: number;
-  category: ICategory;
-  imageUrl: string
+    id: number;
+    name: string;
+    description: string;
+    price: number;
+    category: ICategory;
+    imageUrl: string
+}
+
+export interface ICartItem {
+    product: IProduct;
+    quantity: number;
+}
+
+// dados para cadastrarmos o usuario
+export interface IUserRegister {
+    username: string;
+    email: string;
+    password: string;
+}
+
+// dados para fazer o login
+export interface IUserLogin {
+    username: string;
+    password: string;
+}
+
+// permissoes do usuario
+export interface Authorities {
+    authority: string;
+}
+
+// dados do usuario autenticado
+export interface AuthenticatedUser {
+    email: string;
+    username: string;
+    authorities: Authorities[];
+}
+
+// resposta completa do login junto com o JWT
+export interface AuthenticationResponse {
+    token: string;
+    user: AuthenticatedUser;
 }

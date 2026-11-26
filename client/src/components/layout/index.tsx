@@ -7,11 +7,11 @@ import { Footer } from "@/components/footer";
 //outlet ele identifica qual pagina vamos mostrar atraves da rota e insere sempre o conteudo daquela roda no lugar desse Outlet
 
 export const Layout = () => {
-    return (
-        <>
-            <TopMenu /> 
-            <Outlet />
-            <Footer />
-        </>
-    );
+  return (
+    <>
+      <TopMenu />
+      <Outlet />
+      <Footer />
+    </>
+  );
 };

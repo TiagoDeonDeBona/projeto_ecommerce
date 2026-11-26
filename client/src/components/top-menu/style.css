@@ -141,6 +141,31 @@
     color: #ff6500;
 }
 
+.top-menu-cart {
+    position: relative;
+}
+
+.top-menu-cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+
+    background-color: #ff6500;
+    color: #fff;
+    border-radius: 50px;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 @media (max-width: 950px) {
     .top-menu-conteudo {
         flex-wrap: wrap;
