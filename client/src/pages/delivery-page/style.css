@@ -1,0 +1,121 @@
+
+/* CONTEÚDO PRINCIPAL */
+
+.delivery-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* PAINÉIS */
+
+.delivery-panel {
+    background-color: #fff;
+    border-radius: 6px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.delivery-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.15rem;
+    color: #343e48;
+    margin: 0 0 1.5rem;
+}
+
+.delivery-panel h2 i {
+    color: #ff6500;
+    font-size: 1.2rem;
+}
+
+/* ENDEREÇO DE ENTREGA */
+
+.delivery-address {
+    color: #424b50;
+    border-top: 1px solid #ddd;
+    padding-top: 1.2rem;
+}
+
+.delivery-address p {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+.delivery-change-address {
+    display: inline-block;
+    margin-top: 1.2rem;
+    color: #005eb8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.delivery-change-address:hover {
+    text-decoration: underline;
+}
+
+/* FORMA DE ENTREGA */
+
+.delivery-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem;
+    border: 1px solid #ff6500;
+    border-radius: 8px;
+}
+
+.delivery-option > i {
+    color: #ff6500;
+    font-size: 1.3rem;
+}
+
+.delivery-option-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.4rem;
+    color: #424b50;
+}
+
+.delivery-option-info span {
+    color: #616b73;
+    font-size: 0.9rem;
+}
+
+.delivery-price {
+    color: #343e48;
+    white-space: nowrap;
+}
+
+/* RESUMO DO PEDIDO */
+
+.delivery-shipping {
+    margin-top: 1rem;
+}
+
+/* ETAPAS CONCLUÍDAS */
+
+.delivery-page .checkout-step:nth-child(1)::after,
+.delivery-page .checkout-step:nth-child(2)::after {
+    background-color: #ff6500;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .delivery-panel {
+        padding: 1rem;
+    }
+
+    .delivery-option {
+        padding: 1rem;
+        gap: 0.7rem;
+    }
+
+    .delivery-option-info span {
+        font-size: 0.8rem;
+    }
+}

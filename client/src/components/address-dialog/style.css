@@ -1,0 +1,89 @@
+.address-dialog {
+  width: 700px;
+  max-width: 95vw;
+}
+
+.address-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.address-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.address-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.address-field label {
+  font-weight: 600;
+  color: #424b50;
+}
+
+.address-field .p-inputtext {
+  width: 100%;
+}
+
+.field-complemento {
+  grid-column: span 2;
+}
+
+.address-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 1.5rem;
+}
+
+.address-save-button {
+  background-color: #ff6500;
+  border-color: #ff6500;
+}
+
+.address-save-button:hover {
+  background-color: #e65b00;
+  border-color: #e65b00;
+}
+
+.address-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.address-input-wrapper .p-inputtext {
+  flex: 1;
+  min-width: 0;
+}
+
+.address-search-cep {
+  background-color: #ff6500;
+  border-color: #ff6500;
+  flex-shrink: 0;
+}
+
+.address-search-cep:hover {
+  background-color: #e65b00;
+  border-color: #e65b00;
+}
+
+.field-cep {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+  .address-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-complemento {
+    grid-column: span 1;
+  }
+}

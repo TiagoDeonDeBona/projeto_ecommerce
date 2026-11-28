@@ -1,7 +1,10 @@
 import { useEffect } from "react";
+import { CheckoutProvider } from "@/context/CheckoutContext";
 import { Outlet, Link, useOutletContext } from "react-router-dom";
 import { useAuth } from "@/context/hooks/use-auth";
 import type { LayoutContextType } from "@/components/layout";
+import { Button } from "primereact/button";
+import "./style.css";
 
 export function RequireAuth() {
 
@@ -21,27 +24,33 @@ export function RequireAuth() {
   if (initializing) return null;
 
   return authenticated ? (
-
-    <Outlet />
-
+    <CheckoutProvider>
+      <Outlet />
+    </CheckoutProvider>
   ) : (
-
     <main className="auth-required">
 
-      <h2>Você precisa estar conectado para continuar.</h2>
+      <div className="auth-required-card">
 
-      <button
-        type="button"
-        onClick={() => openAuthDialog("login")}
-      >
-        Entrar
-      </button>
+        <i className="pi pi-lock auth-required-icon"></i>
 
-      <Link to="/cart">
-        Voltar ao carrinho
-      </Link>
+        <h2>Acesso restrito</h2>
+
+        <p>Você precisa entrar na sua conta para continuar.</p>
+
+        <Button
+          label="Entrar na minha conta"
+          icon="pi pi-sign-in"
+          className="auth-required-button"
+          onClick={() => openAuthDialog("login")}
+        />
+
+        <Link to="/cart" className="auth-required-back">
+          Voltar ao carrinho
+        </Link>
+
+      </div>
 
     </main>
-
   );
 }

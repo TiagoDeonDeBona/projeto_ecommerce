@@ -12,7 +12,7 @@ import "./style.css"
 export const CartPage = () => {
   const { cart, removeFromCart, updateQuantity, clearCart } = useCart();
   const { authenticated, initializing } = useAuth(); // recuperanndo o estado da autenticacao
-  const { openAuthDialog } = useOutletContext<LayoutContextType>(); // funcao que abre o modal
+  const { openAuthDialog, authDialogVisible } = useOutletContext<LayoutContextType>();
   const [continueCheckout, setContinueCheckout] = useState(false);
   const navigate = useNavigate();
 
@@ -61,8 +61,10 @@ export const CartPage = () => {
     if (authenticated && continueCheckout) {
       setContinueCheckout(false);
       navigate("/checkout/address");
+    } else if (!authDialogVisible && continueCheckout) {
+      setContinueCheckout(false);
     }
-  }, [authenticated, continueCheckout, navigate]);
+  }, [authenticated, continueCheckout, authDialogVisible, navigate]);
 
   return (
     <main className="cart-page">

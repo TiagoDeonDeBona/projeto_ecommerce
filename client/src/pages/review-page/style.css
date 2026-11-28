@@ -1,0 +1,67 @@
+/* CONTEÚDO PRINCIPAL */
+
+.review-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* PRODUTOS DO PEDIDO */
+
+.review-item {
+  grid-template-columns: 110px minmax(0, 1fr) 135px;
+}
+
+.review-seller {
+  color: #777;
+  font-size: 0.9rem;
+}
+
+/* INFORMAÇÕES DE ENTREGA E PAGAMENTO */
+
+.review-information {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid #ddd;
+  padding-top: 1.2rem;
+  color: #424b50;
+}
+
+.review-information strong {
+  font-size: 1rem;
+}
+
+/* RESUMO DO PEDIDO */
+
+.review-shipping {
+  margin-top: 1rem;
+}
+
+/* ETAPAS CONCLUÍDAS */
+
+.review-page .checkout-step:nth-child(1)::after,
+.review-page .checkout-step:nth-child(2)::after,
+.review-page .checkout-step:nth-child(3)::after,
+.review-page .checkout-step:nth-child(4)::after {
+  background-color: #ff6500;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+  .review-item {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .review-item .cart-item-price {
+    grid-column: 2;
+  }
+
+  .review-information {
+    font-size: 0.9rem;
+  }
+}

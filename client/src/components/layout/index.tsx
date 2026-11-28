@@ -11,6 +11,7 @@ import { useState, useCallback } from "react";
 
 export interface LayoutContextType {
   openAuthDialog: (mode: AuthDialogMode) => void;
+  authDialogVisible: boolean;
 }
 
 export const Layout = () => {
@@ -29,7 +30,7 @@ export const Layout = () => {
     <>
       <TopMenu openAuthDialog={openAuthDialog} />
 
-      <Outlet context={{ openAuthDialog }} />
+      <Outlet context={{ openAuthDialog, authDialogVisible }} />
 
       <Footer />
 

@@ -7,7 +7,7 @@ export const Footer = () => {
       <div className="footer-content">
 
         <img
-          src="assets/logo-loja.png"
+          src="/assets/logo-loja.png"
           alt="Logo da Katiau"
           className="footer-logo"
         />

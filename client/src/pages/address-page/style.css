@@ -1,0 +1,137 @@
+.address-panel {
+  background-color: #fff;
+  border-radius: 6px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.address-panel h2 {
+  font-size: 1.15rem;
+  color: #343e48;
+  margin: 0 0 1.5rem;
+}
+
+/* LISTAGEM DOS ENDEREÇOS */
+
+.address-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.address-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid #b6bbc2;
+  border-radius: 8px;
+  padding: 1.2rem;
+  min-height: 75px;
+  transition: border-color 0.2s;
+}
+
+.address-card:hover {
+  border-color: #ff6500;
+}
+
+.address-card.selected {
+  border-color: #ff6500;
+}
+
+.address-option {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 0.75rem;
+  cursor: pointer;
+  color: #424b50;
+  line-height: 1.5;
+}
+
+.address-option input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: #ff6500;
+  cursor: pointer;
+  margin: 0;
+}
+
+/* EDIÇÃO E EXCLUSÃO */
+
+.address-edit,
+.address-delete {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.address-edit {
+  color: #ff6500;
+}
+
+.address-delete {
+  color: #dc2626;
+}
+
+/* CADASTRAR ENDEREÇO */
+
+.address-create {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 2rem;
+  color: #005eb8;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.address-create:hover {
+  text-decoration: underline;
+}
+
+/* NENHUM ENDEREÇO CADASTRADO */
+
+.address-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #616b73;
+}
+
+.address-empty i {
+  font-size: 2.5rem;
+  color: #ff6500;
+}
+
+/* RESUMO DO PEDIDO */
+
+.address-shipping {
+  margin-top: 1rem;
+}
+
+/* LINHA ENTRE AS ETAPAS CONCLUÍDAS */
+
+.address-page .checkout-step:first-child::after {
+  background-color: #ff6500;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+  .address-panel {
+    padding: 1rem;
+  }
+
+  .address-card {
+    padding: 1rem;
+  }
+
+  .address-option {
+    font-size: 0.9rem;
+  }
+}

@@ -63,3 +63,47 @@ export interface AuthenticationResponse {
     token: string;
     user: AuthenticatedUser;
 }
+
+// aqui o id é opcional porque vamos usar tanto apra cadastrar um endereço quandto para receber um novo
+export interface IAddress {
+    id?: number;
+    cep: string;
+    rua: string;
+    numero: string;
+    complemento: string;
+    estado: string;
+    cidade: string;
+    regiao: string;
+    uf: string;
+    ddd: string;
+    nome_recebimento: string;
+    telefone_contato: string;
+}
+
+export interface IViaCep {
+    cep: string;
+    logradouro: string;
+    complemento: string;
+    bairro: string;
+    localidade: string;
+    uf: string;
+    estado: string;
+    regiao: string;
+    ddd: string;
+    erro?: boolean | null;
+}
+
+export interface IFrete {
+    valorFrete: number;
+}
+
+export interface IItemPedido {
+    productId: number;
+    quantidade: number;
+}
+
+export interface IPedido {
+    addressId: number;
+    formaPagamento: string;
+    itemPedido: IItemPedido[];
+}

@@ -6,6 +6,10 @@ import { CategoryPage } from "@/pages/category-page";
 import { CartPage } from "@/pages/cart-page";
 import { RequireAuth } from "@/components/require-auth";
 import { AddressPage } from "@/pages/address-page";
+import { DeliveryPage } from "@/pages/delivery-page";
+import { PaymentPage } from "@/pages/payment-page";
+import { ReviewPage } from "@/pages/review-page";
+import { SuccessPage } from "@/pages/success-page";
 
 // aqui todas as rotas que estiverem dentro do element layout vai usar o layout como padrao de visual
 export function AppRoutes() {
@@ -23,7 +27,11 @@ export function AppRoutes() {
 
         {/* Rotas protegidas */}
         <Route element={<RequireAuth />}>
-          <Route path="/checkout/address" element={<AddressPage />}/>
+          <Route path="/checkout/address" element={<AddressPage />} />
+          <Route path="/checkout/delivery" element={<DeliveryPage />} />
+          <Route path="/checkout/payment" element={<PaymentPage />} />
+          <Route path="/checkout/review" element={<ReviewPage />} />
+          <Route path="/checkout/success" element={<SuccessPage />} />
         </Route>
 
       </Route>

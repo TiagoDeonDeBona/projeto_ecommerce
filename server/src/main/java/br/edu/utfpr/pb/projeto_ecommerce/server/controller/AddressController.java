@@ -4,16 +4,17 @@ import br.edu.utfpr.pb.projeto_ecommerce.server.DTO.AddressDTO;
 import br.edu.utfpr.pb.projeto_ecommerce.server.DTO.ViaCepDTO;
 import br.edu.utfpr.pb.projeto_ecommerce.server.mapper.AddressMapper;
 import br.edu.utfpr.pb.projeto_ecommerce.server.model.Address;
-import br.edu.utfpr.pb.projeto_ecommerce.server.repository.AddressRepository;
 import br.edu.utfpr.pb.projeto_ecommerce.server.service.IAddressService;
 import br.edu.utfpr.pb.projeto_ecommerce.server.service.ViaCepService;
 import br.edu.utfpr.pb.projeto_ecommerce.server.shared.GenericResponse;
 import jakarta.validation.Valid;
-import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import br.edu.utfpr.pb.projeto_ecommerce.server.service.CalcularFreteService;
+import org.springframework.web.client.RestClientException;
+import java.math.BigDecimal;
+import java.util.Map;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -23,11 +24,13 @@ public class AddressController {
     private final AddressMapper addressMapper;
     private final IAddressService addressService;
     private final ViaCepService viaCepService;
+    private final CalcularFreteService calcularFreteService;
 
-    public AddressController(AddressMapper addressMapper, IAddressService addressService, ViaCepService viaCepService){
+    public AddressController(AddressMapper addressMapper, IAddressService addressService, ViaCepService viaCepService, CalcularFreteService calcularFreteService){
         this.addressMapper = addressMapper;
         this.addressService = addressService;
         this.viaCepService = viaCepService;
+        this.calcularFreteService = calcularFreteService;
     }
 
     @PostMapping
@@ -96,6 +99,25 @@ public class AddressController {
             }
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().build(); // enviou o cep invalido
+        }
+    }
+
+    @GetMapping("/{id}/frete")
+    public ResponseEntity<Map<String, BigDecimal>> consultarFrete( @PathVariable Long id) {
+        Address address = addressService.findById(id);
+        if (address == null) {
+            return ResponseEntity.notFound().build();
+        }
+        try {
+            BigDecimal valorFrete = calcularFreteService.consultarFrete(address.getCep());
+
+            return ResponseEntity.ok(
+                    Map.of("valorFrete", valorFrete)
+            );
+        } catch (RestClientException | IllegalStateException e) {
+            return ResponseEntity
+                    .status(HttpStatus.BAD_GATEWAY)
+                    .build();
         }
     }
 }

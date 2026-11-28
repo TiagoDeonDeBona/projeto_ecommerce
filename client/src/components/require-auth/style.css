@@ -1,0 +1,64 @@
+.auth-required {
+    min-height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+.auth-required-card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    text-align: center;
+}
+
+.auth-required-icon {
+    font-size: 2.5rem;
+    color: #ff6500;
+    background-color: #fff0e6;
+    padding: 1.5rem;
+    border-radius: 50%;
+}
+
+.auth-required-card h2 {
+    margin: 0;
+}
+
+.auth-required-card p {
+    margin: 0;
+    color: #666;
+    line-height: 1.5;
+}
+
+.auth-required-button {
+    width: 100%;
+    background-color: #ff6500;
+    border-color: #ff6500;
+}
+
+.auth-required-button:hover {
+    background-color: #e65b00;
+    border-color: #e65b00;
+}
+
+.auth-required-back {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ff6500;
+    border-radius: 6px;
+    color: #ff6500;
+    text-decoration: none;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+.auth-required-back:hover {
+    background-color: #fff0e6;
+}
