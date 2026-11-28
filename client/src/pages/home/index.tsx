@@ -1,5 +1,3 @@
-import { TopMenu } from "@/components/top-menu";
-import { Footer } from "@/components/footer";
 import { Banners } from "@/components/banners";
 import "./style.css"
 import { CategorySection } from "@/components/category-section";

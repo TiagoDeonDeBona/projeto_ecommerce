@@ -10,8 +10,12 @@ import { useCheckout } from "@/context/hooks/use-checkout";
 import "@/pages/cart-page/style.css";
 import "./style.css";
 
+interface AddressPageProps {
+  checkout?: boolean;
+}
+
 // pedir porque fora o loadadres e nao dentor do usefect
-export const AddressPage = () => {
+export const AddressPage = ({ checkout = true }: AddressPageProps) => {
   const [addresses, setAddresses] = useState<IAddress[]>([]); // recebe os endereço retornado pelaa api
   const [loading, setLoading] = useState(true); // controla o carregamento da pagina
   const [message, setMessage] = useState(""); // define as mensagems
@@ -24,7 +28,7 @@ export const AddressPage = () => {
   const toast = useRef<Toast>(null);
   const { cart } = useCart();
   const { delivery, setDelivery } = useCheckout();
-  const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null);
+  const [selectedAddressId, setSelectedAddressId] = useState<number | null>( checkout ? delivery?.address.id ?? null : null);
 
   const navigate = useNavigate();
 
@@ -73,7 +77,7 @@ export const AddressPage = () => {
     setErroFrete(false);
     setLoadingFrete(false);
 
-    if (selectedAddressId === null) {
+    if (!checkout || selectedAddressId === null) {
       return;
     }
 
@@ -101,7 +105,7 @@ export const AddressPage = () => {
       active = false;
     };
 
-  }, [selectedAddressId, addresses]);
+  }, [selectedAddressId, addresses, checkout]);
 
   const handleAddressSaved = () => {
     setDelivery(null);
@@ -126,6 +130,7 @@ export const AddressPage = () => {
       const response = await AddressService.deleteById(id);
 
       if (response.success) {
+        setDelivery(null);
         setSelectedAddressId(null);
         loadAddresses();
 
@@ -198,28 +203,29 @@ export const AddressPage = () => {
       <div className="cart-page-container">
 
         {/* Etapas da compra */}
+        {checkout && (
 
-        <div className="checkout-steps">
+          <div className="checkout-steps">
 
-          {steps.map((step, index) => (
-            <div
-              key={step.label}
-              className={`checkout-step ${index <= 1 ? "active" : ""}`}
-            >
-              <i className={step.icon}></i>
-              <span>{step.label}</span>
-            </div>
-          ))}
+            {steps.map((step, index) => (
+              <div
+                key={step.label}
+                className={`checkout-step ${index <= 1 ? "active" : ""}`}
+              >
+                <i className={step.icon}></i>
+                <span>{step.label}</span>
+              </div>
+            ))}
 
-        </div>
+          </div>
+        )}
 
-        <div className="cart-page-layout">
-
+        <div className={checkout ? "cart-page-layout" : "my-addresses-layout"}>
           {/* Listagem dos endereços */}
 
           <section className="address-panel">
 
-            <h2>Selecione seu endereço:</h2>
+            <h2> {checkout ? "Selecione seu endereço:" : "Meus endereços"} </h2>
 
             {loading ? (
 
@@ -253,16 +259,25 @@ export const AddressPage = () => {
 
                     <label className="address-option">
 
-                      <input
-                        type="radio"
-                        name="address"
-                        value={address.id}
-                        checked={selectedAddressId === address.id}
-                        disabled={address.id === undefined}
-                        onChange={() =>
-                          setSelectedAddressId(address.id ?? null)
-                        }
-                      />
+                      {checkout ? (
+
+                        <input
+                          type="radio"
+                          name="address"
+                          value={address.id}
+                          checked={selectedAddressId === address.id}
+                          disabled={address.id === undefined}
+                          onChange={() => {
+                            setDelivery(null);
+                            setSelectedAddressId(address.id ?? null);
+                          }}
+                        />
+
+                      ) : (
+
+                        <i className="pi pi-map-marker"></i>
+
+                      )}
 
                       <span>
                         {address.rua}, {address.numero} -
@@ -272,7 +287,7 @@ export const AddressPage = () => {
 
                     </label>
 
-                    {selectedAddressId === address.id && (
+                    {(!checkout || selectedAddressId === address.id) && (
 
                       <>
 
@@ -328,97 +343,99 @@ export const AddressPage = () => {
 
           {/* Área lateral */}
 
-          <aside className="cart-sidebar">
+          {checkout && (
+            <aside className="cart-sidebar">
 
-            {/* Resumo do pedido */}
+              {/* Resumo do pedido */}
 
-            <section className="cart-summary">
+              <section className="cart-summary">
 
-              <h2>
-                <i className="pi pi-receipt"></i>
-                Resumo do pedido
-              </h2>
+                <h2>
+                  <i className="pi pi-receipt"></i>
+                  Resumo do pedido
+                </h2>
 
-              <div className="cart-summary-row">
+                <div className="cart-summary-row">
 
-                <span>
-                  Valor dos produtos ({totalQuantity})
-                </span>
+                  <span>
+                    Valor dos produtos ({totalQuantity})
+                  </span>
 
-                <span>
-                  {totalPrice.toLocaleString("pt-BR", {
-                    style: "currency",
-                    currency: "BRL"
-                  })}
-                </span>
+                  <span>
+                    {totalPrice.toLocaleString("pt-BR", {
+                      style: "currency",
+                      currency: "BRL"
+                    })}
+                  </span>
 
-              </div>
+                </div>
 
-              <div className="cart-summary-row address-shipping">
+                <div className="cart-summary-row address-shipping">
 
-                <span>Frete:</span>
+                  <span>Frete:</span>
 
-                <span>
-                  {loadingFrete
-                    ? "Calculando..."
-                    : erroFrete
-                      ? "Indisponível"
-                      : valorFrete !== null
-                        ? valorFrete.toLocaleString("pt-BR", {
-                          style: "currency",
-                          currency: "BRL"
-                        })
-                        : "A calcular"
+                  <span>
+                    {loadingFrete
+                      ? "Calculando..."
+                      : erroFrete
+                        ? "Indisponível"
+                        : valorFrete !== null
+                          ? valorFrete.toLocaleString("pt-BR", {
+                            style: "currency",
+                            currency: "BRL"
+                          })
+                          : "A calcular"
+                    }
+                  </span>
+
+                </div>
+
+                <div className="cart-summary-divider"></div>
+
+                <div className="cart-summary-total">
+
+                  <span>Total:</span>
+
+                  <strong>
+                    {totalPedido.toLocaleString("pt-BR", {
+                      style: "currency",
+                      currency: "BRL"
+                    })}
+                  </strong>
+
+                </div>
+
+              </section>
+
+              {/* Botões de navegação */}
+
+              <section className="cart-actions">
+
+                <button
+                  type="button"
+                  className="cart-continue"
+                  disabled={
+                    selectedAddressId === null ||
+                    valorFrete === null ||
+                    loadingFrete ||
+                    erroFrete ||
+                    loading ||
+                    !!message ||
+                    cart.length === 0
                   }
-                </span>
+                  onClick={handleContinue}
+                >
+                  Continuar
+                </button>
 
-              </div>
+                <Link to="/cart" className="cart-back">
+                  Voltar
+                </Link>
 
-              <div className="cart-summary-divider"></div>
+              </section>
 
-              <div className="cart-summary-total">
-
-                <span>Total:</span>
-
-                <strong>
-                  {totalPedido.toLocaleString("pt-BR", {
-                    style: "currency",
-                    currency: "BRL"
-                  })}
-                </strong>
-
-              </div>
-
-            </section>
-
-            {/* Botões de navegação */}
-
-            <section className="cart-actions">
-
-              <button
-                type="button"
-                className="cart-continue"
-                disabled={
-                  selectedAddressId === null ||
-                  valorFrete === null ||
-                  loadingFrete ||
-                  erroFrete ||
-                  loading ||
-                  !!message ||
-                  cart.length === 0
-                }
-                onClick={handleContinue}
-              >
-                Continuar
-              </button>
-
-              <Link to="/cart" className="cart-back">
-                Voltar
-              </Link>
-
-            </section>
-
-          </aside>
+            </aside>
+          )}
 
         </div>
 

@@ -1,0 +1,141 @@
+/* CONTAINER PRINCIPAL */
+
+.orders-container {
+  width: 95%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.orders-header {
+  margin-bottom: 2rem;
+}
+
+.orders-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #343e48;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.orders-header h1 i {
+  color: #ff6500;
+}
+
+.orders-header p {
+  color: #616b73;
+}
+
+/* LISTAGEM DOS PEDIDOS */
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* CABEÇALHO DO PEDIDO */
+
+.order-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 1.2rem;
+}
+
+.order-header h2 {
+  font-size: 1.25rem;
+  color: #343e48;
+  margin: 0 0 0.5rem;
+}
+
+.order-header span {
+  font-size: 0.9rem;
+  color: #616b73;
+}
+
+.order-header .order-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #218838;
+  background-color: #e8f5e9;
+  padding: 0.6rem 0.9rem;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+/* PRODUTOS */
+
+.order-item {
+  grid-template-columns: 110px minmax(0, 1fr) 135px;
+}
+
+/* ENDEREÇO E PAGAMENTO */
+
+.order-information {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  padding: 1.5rem 0;
+  color: #424b50;
+}
+
+.order-information h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  margin: 0 0 1rem;
+}
+
+.order-information h3 i {
+  color: #ff6500;
+}
+
+.order-information p {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+/* RESUMO DO PEDIDO */
+
+.order-summary {
+  max-width: 360px;
+  margin: 1.5rem 0 0 auto;
+}
+
+.order-summary .cart-summary-row {
+  margin-bottom: 0.8rem;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+  .order-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .order-information {
+    grid-template-columns: 1fr;
+  }
+
+  .order-item {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  .order-item .cart-item-price {
+    grid-column: 2;
+  }
+
+  .order-summary {
+    max-width: 100%;
+  }
+}

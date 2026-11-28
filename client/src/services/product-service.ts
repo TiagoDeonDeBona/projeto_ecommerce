@@ -1,6 +1,5 @@
 import type { IResponse } from "@/commons/types";
 import { api } from "@/lib/axios";
-import { TreeTable } from "primereact/treetable";
 
 // URL que vamos receber os dados
 const productURL = "/products"

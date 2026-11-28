@@ -53,12 +53,23 @@ export const SuccessPage = () => {
             Seu pedido foi registrado em nosso sistema.
           </p>
 
-          <Link
-            to="/"
-            className="cart-continue success-button"
-          >
-            Continuar comprando
-          </Link>
+          <div className="success-actions">
+
+            <Link
+              to="/orders"
+              className="cart-continue success-button"
+            >
+              Meus pedidos
+            </Link>
+
+            <Link
+              to="/"
+              className="cart-back"
+            >
+              Continuar comprando
+            </Link>
+
+          </div>
 
         </section>
 

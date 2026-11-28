@@ -42,3 +42,10 @@
 .success-page .checkout-step:not(:last-child)::after {
   background-color: #ff6500;
 }
+
+.success-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}

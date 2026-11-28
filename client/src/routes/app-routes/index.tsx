@@ -10,6 +10,7 @@ import { DeliveryPage } from "@/pages/delivery-page";
 import { PaymentPage } from "@/pages/payment-page";
 import { ReviewPage } from "@/pages/review-page";
 import { SuccessPage } from "@/pages/success-page";
+import { OrdersPage } from "@/pages/orders-page";
 
 // aqui todas as rotas que estiverem dentro do element layout vai usar o layout como padrao de visual
 export function AppRoutes() {
@@ -32,6 +33,8 @@ export function AppRoutes() {
           <Route path="/checkout/payment" element={<PaymentPage />} />
           <Route path="/checkout/review" element={<ReviewPage />} />
           <Route path="/checkout/success" element={<SuccessPage />} />
+          <Route path="/orders" element={<OrdersPage />} />
+          <Route path="/addresses" element={<AddressPage checkout={false} />}/>
         </Route>
 
       </Route>

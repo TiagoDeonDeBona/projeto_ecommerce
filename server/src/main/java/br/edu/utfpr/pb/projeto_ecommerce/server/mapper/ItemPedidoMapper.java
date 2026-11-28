@@ -11,6 +11,8 @@ public interface ItemPedidoMapper {
     //como estamos do banco para trnasformar em DTO no banco temos o Product ja no DTO temos que transformar em id
     //entao fazemos dessa forma
     @Mapping(target = "productId", source = "product.id")
+    @Mapping(target = "productName", source = "product.name")
+    @Mapping(target = "imageUrl", source = "product.imageUrl")
     ItemPedidoDTO toDTO(ItemPedido entity);
 
     @Mapping(target = "id", ignore = true)

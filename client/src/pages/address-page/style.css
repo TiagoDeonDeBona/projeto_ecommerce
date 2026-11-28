@@ -120,6 +120,22 @@
   background-color: #ff6500;
 }
 
+/* PÁGINA MEUS ENDEREÇOS */
+
+.my-addresses-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.my-addresses-layout .address-option {
+  cursor: default;
+}
+
+.my-addresses-layout .address-option i {
+  color: #ff6500;
+  font-size: 1.3rem;
+}
+
 /* RESPONSIVIDADE */
 
 @media (max-width: 650px) {

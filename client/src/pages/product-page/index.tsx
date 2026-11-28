@@ -1,6 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import ProductService from "@/services/product-service";
 import type { IProduct } from "@/commons/types";
 import './style.css'
@@ -208,36 +207,6 @@ export const ProductPage = () => {
 
               <div className="purchase-divider"></div>
 
-              <div className="purchase-divider"></div>
-
-              {/* CEP ilustrativo */}
-              <div className="purchase-shipping">
-
-                <label htmlFor="shipping-cep">
-                  <i className="pi pi-truck"></i>
-                  Consultar frete e entrega
-                </label>
-
-                <div className="purchase-cep">
-                  <input
-                    id="shipping-cep"
-                    type="text"
-                    inputMode="numeric"
-                    placeholder="Digite seu CEP"
-                    maxLength={9}
-                  />
-
-                  <button type="button" disabled>
-                    Calcular
-                  </button>
-                </div>
-
-                <small>
-                  Consulta de frete disponível em breve.
-                </small>
-
-              </div>
-
               {/* Botões preparados para o carrinho */}
               <div className="purchase-actions">
 
@@ -262,7 +231,7 @@ export const ProductPage = () => {
               </div>
 
               <p className="purchase-note">
-                Funcionalidades de compra em desenvolvimento.
+                O frete será calculado durante a finalização da compra.
               </p>
 
             </aside>

@@ -107,3 +107,23 @@ export interface IPedido {
     formaPagamento: string;
     itemPedido: IItemPedido[];
 }
+
+export interface IItemPedidoRealizado {
+    id: number;
+    productId: number;
+    productName: string;
+    imageUrl: string;
+    quantidade: number;
+    precoUnitario: number;
+}
+
+export interface IPedidoRealizado {
+    id: number;
+    addressId: number;
+    formaPagamento: string;
+    valorTotal: number;
+    valorFrete: number;
+    dataPedido: string;
+    enderecoPedido: IAddress;
+    itemPedido: IItemPedidoRealizado[];
+}

@@ -27,5 +27,6 @@ public interface UserMapper {
     }
     */
 
+    @Mapping(target = "password", ignore = true)
     UserDTO toDto(User entity); // mesma coisa ao contrario
 }

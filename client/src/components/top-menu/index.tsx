@@ -1,12 +1,11 @@
 import { InputText } from "primereact/inputtext";
 import "./style.css";
 import { Button } from "primereact/button";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "@/context/hooks/use-cart";
 import { useAuth } from "@/context/hooks/use-auth";
-import { AuthDialog } from "@/components/auth-dialog";
 import type { AuthDialogMode } from "@/components/auth-dialog";
-import { useState, useRef } from "react";
+import { useRef } from "react";
 import { Menu } from "primereact/menu";
 import type { MenuItem } from "primereact/menuitem";
 
@@ -16,6 +15,7 @@ interface TopMenuProps {
 
 export const TopMenu = ({ openAuthDialog }: TopMenuProps) => {
   const { cart } = useCart();
+  const navigate = useNavigate();
   const { authenticated, authenticatedUser, handleLogout } = useAuth();
 
 
@@ -25,12 +25,12 @@ export const TopMenu = ({ openAuthDialog }: TopMenuProps) => {
     {
       label: "Meus pedidos",
       icon: "pi pi-box",
-      disabled: true
+      command: () => navigate("/orders")
     },
     {
       label: "Meus endereços",
       icon: "pi pi-map-marker",
-      disabled: true
+      command: () => navigate("/addresses")
     },
     {
       separator: true
