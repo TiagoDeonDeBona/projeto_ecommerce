@@ -166,6 +166,41 @@
     justify-content: center;
 }
 
+.account-links button,
+button.account-icon {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.account-links button:hover {
+    text-decoration: underline;
+}
+
+.account-menu {
+    width: 220px;
+}
+
+.account-menu .p-menuitem-link {
+    padding: 0.9rem 1rem;
+}
+
+.account-menu .p-menuitem-icon {
+    margin-right: 0.75rem;
+}
+
+.account-menu .p-menuitem-link:hover {
+    background-color: #f2f3f4;
+}
+
+.account-links button .pi {
+    font-size: 0.75rem;
+    margin-left: 0.25rem;
+}
+
 @media (max-width: 950px) {
     .top-menu-conteudo {
         flex-wrap: wrap;

@@ -3,9 +3,44 @@ import "./style.css";
 import { Button } from "primereact/button";
 import { Link } from "react-router-dom";
 import { useCart } from "@/context/hooks/use-cart";
+import { useAuth } from "@/context/hooks/use-auth";
+import { AuthDialog } from "@/components/auth-dialog";
+import type { AuthDialogMode } from "@/components/auth-dialog";
+import { useState, useRef } from "react";
+import { Menu } from "primereact/menu";
+import type { MenuItem } from "primereact/menuitem";
 
-export const TopMenu = () => {
+interface TopMenuProps {
+  openAuthDialog: (mode: AuthDialogMode) => void;
+}
+
+export const TopMenu = ({ openAuthDialog }: TopMenuProps) => {
   const { cart } = useCart();
+  const { authenticated, authenticatedUser, handleLogout } = useAuth();
+
+
+  const accountMenu = useRef<Menu>(null);
+
+  const accountItems: MenuItem[] = [
+    {
+      label: "Meus pedidos",
+      icon: "pi pi-box",
+      disabled: true
+    },
+    {
+      label: "Meus endereços",
+      icon: "pi pi-map-marker",
+      disabled: true
+    },
+    {
+      separator: true
+    },
+    {
+      label: "Sair da conta",
+      icon: "pi pi-sign-out",
+      command: handleLogout
+    }
+  ];
 
   return (// aqui nao precisa do <> </> porque temos a classe header que vai ter tudo 
     <header className="top-menu">
@@ -13,7 +48,7 @@ export const TopMenu = () => {
       <div className="top-menu-conteudo">
 
         <Link to="/">
-          <img className="logo-top-menu" src="assets/logo-loja.png" alt="logomarca escrita katiau e um carro vermelho deslizando" />
+          <img className="logo-top-menu" src="/assets/logo-loja.png" alt="logomarca escrita katiau e um carro vermelho deslizando" />
         </Link>
         <div className="search-bar">
           <InputText placeholder="Busque na Katiau!" />
@@ -22,16 +57,56 @@ export const TopMenu = () => {
 
         <div className="top-menu-account">
 
-          <span className="account-icon">
+          <button
+            type="button"
+            className="account-icon"
+            aria-label="Acessar minha conta"
+            onClick={(event) => {
+              if (!authenticated) {
+                openAuthDialog("login");
+              } else {
+                accountMenu.current?.toggle(event);
+              }
+            }}
+          >
             <i className="pi pi-user"></i>
-          </span>
+          </button>
 
           <div className="account-links">
-            <span>
-              <Link to="#">Entre </Link> ou
-            </span>
 
-            <Link to="#"> Cadastre-se</Link>
+            {authenticated ? (
+              <>
+                <span>
+                  Olá, {authenticatedUser?.username}!
+                </span>
+
+                <button
+                  type="button"
+                  onClick={(event) => accountMenu.current?.toggle(event)}
+                >
+                  Minha conta <i className="pi pi-angle-down"></i>
+                </button>
+              </>
+            ) : (
+              <>
+                <span>
+                  <button
+                    type="button"
+                    onClick={() => openAuthDialog("login")}
+                  >
+                    Entre
+                  </button> ou
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => openAuthDialog("register")}
+                >
+                  Cadastre-se
+                </button>
+              </>
+            )}
+
           </div>
 
         </div>
@@ -56,6 +131,12 @@ export const TopMenu = () => {
 
       </div>
 
+      <Menu
+        model={accountItems}
+        popup
+        ref={accountMenu}
+        className="account-menu"
+      />
     </header>
   );
 };

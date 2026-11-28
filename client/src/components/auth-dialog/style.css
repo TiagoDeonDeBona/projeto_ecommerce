@@ -1,0 +1,65 @@
+.auth-dialog {
+    width: 450px;
+    max-width: 95vw;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.auth-field label {
+    font-weight: 600;
+}
+
+/* Largura dos campos de usuário e senha */
+.auth-field .p-inputtext,
+.auth-field .p-password,
+.auth-field .p-icon-field,
+.auth-password-input {
+    width: 100%;
+}
+
+/* Botão de login */
+.auth-submit {
+    width: 100%;
+    background-color: #ff6500;
+    border-color: #ff6500;
+}
+
+.auth-submit:hover {
+    background-color: #e65b00;
+    border-color: #e65b00;
+}
+
+.auth-switch {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+.auth-switch button {
+    background: none;
+    border: none;
+    color: #ff6500;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+.auth-switch button:hover {
+    text-decoration: underline;
+}

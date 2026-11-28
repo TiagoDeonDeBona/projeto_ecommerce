@@ -8,15 +8,19 @@ import { PrimeReactProvider } from "primereact/api";
 import 'primeicons/primeicons.css';
 import 'primeflex/primeflex.css';
 import { CartProvider } from '@/context/CartContext.tsx';
+import { AuthProvider } from '@/context/AuthContext.tsx';
 import { BrowserRouter } from "react-router-dom";
+
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <PrimeReactProvider>
-        <CartProvider>
-          <App />
-        </CartProvider>
+        <AuthProvider>
+          <CartProvider>
+            <App />
+          </CartProvider>
+        </AuthProvider>
       </PrimeReactProvider>
     </BrowserRouter>
   </StrictMode>,

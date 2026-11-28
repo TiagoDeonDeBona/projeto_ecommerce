@@ -1,12 +1,20 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { useCart } from "@/context/hooks/use-cart"
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
 // ConfirmDialog componense responsavel por apresentar a janela deconfirmacao
 // confirmDialog funcao responsavel por abrir e configurar a atela
+import { useOutletContext } from "react-router-dom";
+import { useAuth } from "@/context/hooks/use-auth";
+import type { LayoutContextType } from "@/components/layout";
+import { useEffect, useState } from "react";
 import "./style.css"
 
 export const CartPage = () => {
   const { cart, removeFromCart, updateQuantity, clearCart } = useCart();
+  const { authenticated, initializing } = useAuth(); // recuperanndo o estado da autenticacao
+  const { openAuthDialog } = useOutletContext<LayoutContextType>(); // funcao que abre o modal
+  const [continueCheckout, setContinueCheckout] = useState(false);
+  const navigate = useNavigate();
 
   // reduce serve para somar o acumulado dos elementos em um resultado
   // ele funciona semelhante ao SUMX do power bi
@@ -37,6 +45,24 @@ export const CartPage = () => {
       accept: clearCart // funcao que vai executar
     });
   };
+
+  const handleContinue = () => {
+    if (initializing) return;
+
+    if (authenticated) {
+      navigate("/checkout/address");
+    } else {
+      setContinueCheckout(true);
+      openAuthDialog("login");
+    }
+  };
+
+  useEffect(() => {
+    if (authenticated && continueCheckout) {
+      setContinueCheckout(false);
+      navigate("/checkout/address");
+    }
+  }, [authenticated, continueCheckout, navigate]);
 
   return (
     <main className="cart-page">
@@ -248,8 +274,7 @@ export const CartPage = () => {
                 <button
                   type="button"
                   className="cart-continue"
-                  disabled
-                >
+                  onClick={handleContinue}                >
                   Continuar
                 </button>
 
