@@ -18,6 +18,7 @@ export const ReviewPage = () => {
   const [loadingPedido, setLoadingPedido] = useState(false);
   const [pedidoConcluido, setPedidoConcluido] = useState(false);
 
+  // verificamos o pedido em caso de concluirmos o pedido e querermos voltar para essa pagina
   if (pedidoConcluido) {
     return (
       <Navigate
@@ -28,6 +29,7 @@ export const ReviewPage = () => {
     );
   }
 
+  // validacoes basicas
   if (cart.length === 0) {
     return <Navigate to="/cart" replace />;
   }
@@ -55,6 +57,7 @@ export const ReviewPage = () => {
 
   const totalPedido = totalPrice + valorFrete;
 
+  // apenas ajustando titulo
   const paymentLabel =
     formaPagamento === "PIX"
       ? "Pix"
@@ -71,15 +74,42 @@ export const ReviewPage = () => {
     { label: "Concluir", icon: "pi pi-check-circle" }
   ];
 
-
+  // finalizando pedido
   const handleFinishOrder = async () => {
 
+    // verifica caso meu pedido  esteja em progresso caso o usuario clique duas vezes e se meu endereço nao é undefined
     if (delivery.address.id === undefined || loadingPedido) {
       return;
     }
 
+    // seto que estamos processando o pedido
     setLoadingPedido(true);
 
+    // montamos o objeto de pedido 
+    /*
+      CartContext
+          cart = [
+      {
+        product: {
+          id: 10,
+          name: "Mouse",
+          price: 100
+        },
+        quantity: 2
+      }
+      ]
+      
+      CheckoutContext 
+      delivery = {
+        address: {
+          id: 5
+        },
+        valorFrete: 15
+      }
+
+      formaPagamento = "PIX"
+    */
+    // montar como o banco vai aguardar
     const pedido: IPedido = {
       addressId: delivery.address.id,
       formaPagamento: formaPagamento,
@@ -91,15 +121,16 @@ export const ReviewPage = () => {
 
     try {
 
+      // mandamos para o backend salvar
       const response = await PedidoService.save(pedido);
 
-      if (response.success) {
+      if (response.success) { // caso retornar sucess do iresponse
 
-        setPedidoConcluido(true);
+        setPedidoConcluido(true); // concluimos pedidos
 
-        clearCart();
-        setDelivery(null);
-        setFormaPagamento("");
+        clearCart(); // limpa cart
+        setDelivery(null); // limpa enderço e valor
+        setFormaPagamento("");// limpa forma de pagamento
 
       } else {
       toast.current?.show({

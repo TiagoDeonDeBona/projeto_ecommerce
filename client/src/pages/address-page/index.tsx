@@ -28,7 +28,7 @@ export const AddressPage = ({ checkout = true }: AddressPageProps) => {
   const toast = useRef<Toast>(null);
   const { cart } = useCart();
   const { delivery, setDelivery } = useCheckout(); // armazena o objeto de endereço e valor do frente
-  const [selectedAddressId, setSelectedAddressId] = useState<number | null> ( checkout ? delivery?.address.id ?? null : null);
+  const [selectedAddressId, setSelectedAddressId] = useState<number | null>(checkout ? delivery?.address.id ?? null : null);
   // aqui vamos verificar se jestamos na rota de checkout e se ja tem um objeto de endereço vindo do checkout 
 
   const navigate = useNavigate();
@@ -75,19 +75,19 @@ export const AddressPage = ({ checkout = true }: AddressPageProps) => {
 
   // parte de calcular frete
   useEffect(() => {
-    let active = true; 
+    let active = true;
     // esse cara vai servir para que uma requisicao antiga nao sobrescreva o resultado de uma mais recente
     // caso selecionarmos o endereço casa e depois o trabalho caso o endereço casa responder em 3 segundos e o de trabalho em 1
     // vai mostrar o valor da casa para o endereço do trablho
 
     // vamos setar tudo como null porque caso o usuario seleciona o endereço da casa e depois selecionar o do trabalho
     // vamos limpar e parar de mostrar o da casa
-    setValorFrete(null); 
+    setValorFrete(null);
     setErroFrete(false);
     setLoadingFrete(false);
 
     // nao sem endereço selecionado ou estamos na vendo pela aba de enderço nao fazemos nada 
-    if (!checkout || selectedAddressId === null) { 
+    if (!checkout || selectedAddressId === null) {
       return;
     }
 
@@ -103,7 +103,7 @@ export const AddressPage = ({ checkout = true }: AddressPageProps) => {
 
       if (response.success && response.data) {
         const frete = response.data as IFrete;
-        setValorFrete(frete.valorFrete); 
+        setValorFrete(frete.valorFrete);
       } else {
         setErroFrete(true);
       }

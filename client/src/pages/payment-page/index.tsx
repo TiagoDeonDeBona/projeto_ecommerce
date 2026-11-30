@@ -7,11 +7,7 @@ import "./style.css";
 
 export const PaymentPage = () => {
 
-  const {
-    delivery,
-    formaPagamento,
-    setFormaPagamento
-  } = useCheckout();
+  const { delivery, formaPagamento, setFormaPagamento } = useCheckout();
 
   const { cart } = useCart();
   const navigate = useNavigate();
@@ -45,6 +41,7 @@ export const PaymentPage = () => {
     { label: "Concluir", icon: "pi pi-check-circle" }
   ];
 
+  // opcoes de pagamento
   const paymentOptions = [
     {
       value: "PIX",

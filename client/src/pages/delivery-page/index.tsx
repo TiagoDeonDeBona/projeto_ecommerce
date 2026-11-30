@@ -11,25 +11,28 @@ export const DeliveryPage = () => {
   const { cart } = useCart();
   const navigate = useNavigate();
 
+  // caso meu carrinho nao tiver itens eu volto para aba de carrinhos
   if (cart.length === 0) {
     return <Navigate to="/cart" replace />;
   }
 
+  // caso nao tiver selecionado volto para etapa de endereço
   if (delivery === null) {
     return <Navigate to="/checkout/address" replace />;
   }
 
+  // desestruturo pegando endereço e valor de frete
   const { address, valorFrete } = delivery;
 
   const totalPrice = cart.reduce(
     (total, item) =>
       total + item.product.price * item.quantity,
     0
-  );
+  ); // preco total do carrinho
 
-  const totalQuantity = cart.length;
+  const totalQuantity = cart.length; // qtd de produtos distintos
 
-  const totalPedido = totalPrice + valorFrete;
+  const totalPedido = totalPrice + valorFrete; // falor final
 
   const steps = [
     { label: "Carrinho", icon: "pi pi-shopping-cart" },
