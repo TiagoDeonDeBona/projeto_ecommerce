@@ -9,13 +9,16 @@ import type { IAddress, IViaCep } from "@/commons/types";
 import AddressService from "@/services/address-service";
 import "./style.css";
 
+// interface implementando tudo que vamos possuir no nosso AddressDialog
 interface AddressDialogProps {
-  visible: boolean;
-  onHide: () => void;
-  onSaved: () => void;
-  addressToEdit: IAddress | null;
+  visible: boolean; // se ele é visivel
+  onHide: () => void; // alterar no estado para t ornar visivel
+  onSaved: () => void; // se foi salvo
+  addressToEdit: IAddress | null; // aqui É o objeto de address que vai ser recebido quando editarmos porem pode ser null porque nem sempre
+  // vamos estar editando endereço 
 }
 
+// aqui temos os campos padrao do endereço
 const emptyAddress: IAddress = {
   cep: "",
   rua: "",
@@ -30,6 +33,8 @@ const emptyAddress: IAddress = {
   telefone_contato: ""
 };
 
+// aqui é o nome que vamos receber e o titulo que ele vai ter no formulario
+// tambem o min e max para limitar quantidade de caracteres
 const fields = [
   { name: "nome_recebimento", label: "Nome do destinatário", min: 1, max: 70 },
   { name: "telefone_contato", label: "Telefone", min: 11, max: 11 },
@@ -41,44 +46,64 @@ const fields = [
   { name: "uf", label: "UF", min: 2, max: 2 },
   { name: "estado", label: "Estado", min: 4, max: 25 },
   { name: "regiao", label: "Região", min: 3, max: 20 },
-] as const;
+] as const; 
+// aqui o as const vai ser para nao conseguirmos alterar o valor ser somente leitura e o typescript identificar como valores especificos
+// e nao apenas string fazendo com que o controller consegue identificar que os nomes correspondem as propiedades da interface IAddress
 
 export const AddressDialog = ({ visible, onHide, onSaved, addressToEdit }: AddressDialogProps) => {
 
+  // importando toast que vamos usar
   const toast = useRef<Toast>(null);
 
   const {
-    control,
-    handleSubmit,
-    reset,
-    getValues,
-    setValue,
-    formState: { errors, isSubmitting }
+    control, // permite o controller se comunicar com o formulario
+    handleSubmit, // valida os campos e executa nossa funcao de envio caso sejam validos
+    reset, // reinicia ou subistitui os valores do formulario
+    getValues, // recupera os valores atuais dos campos
+    setValue, // atualiza o valor de um campo
+    formState: { 
+      errors, // armazena os erros de validacao
+      isSubmitting // indica se o formulario esta sendo submetido
+    }
   } = useForm<IAddress>({
     defaultValues: emptyAddress
   });
 
+  // vamos armazenar o cep 
   const [loadingCep, setLoadingCep] = useState(false);
 
   useEffect(() => {
 
+    // caso tiver visivel 
     if (visible) {
 
+      // e tivermos um objeto de endereço para editar, o endereço vamos receber la na AddressPage quando o usuario cica em alterar
+      /* 
+        <button
+            onClick={() => {
+                setAddressToEdit(address);
+                setAddressDialogVisible(true);
+            }}
+        >
+            <i className="pi pi-pencil"></i>
+        </button>
+      */
       if (addressToEdit) {
-        reset(addressToEdit);
+        reset(addressToEdit); // resetamos o valor dos campos conforme era anteriormente o endereço
       } else {
-        reset(emptyAddress);
+        reset(emptyAddress); // retorna os endereço em branco
       }
 
     }
 
   }, [visible, addressToEdit, reset]);
+  // vai mudar a reexecução do efeito
 
   const consultarCep = async () => {
-    const cep = getValues("cep");
+    const cep = getValues("cep"); // pegamos o valor de cep
 
     if (!/^\d{8}$/.test(cep)) { // verifica se o cep tem 8 numero
-      toast.current?.show({
+      toast.current?.show({ // caso nao satisfazer a oprecao retorna cep invalido
         severity: "warn",
         summary: "CEP inválido",
         detail: "Informe um CEP com 8 números.",
@@ -87,15 +112,16 @@ export const AddressDialog = ({ visible, onHide, onSaved, addressToEdit }: Addre
 
       return;
     }
-
+    // se nao vamos dizer que ele essta carregando o CEP
     setLoadingCep(true);
 
     try {
-      const response = await AddressService.consultarCep(cep);
-      if (response.success && response.data) {
-        const endereco = response.data as IViaCep;
+      const response = await AddressService.consultarCep(cep); // aguarda resposta do backend
+      if (response.success && response.data) { // se chegou certo e com os dados
+        const endereco = response.data as IViaCep; // vamos receber o endereço com a estrutura do IViaCep qeu sao os campos que esperamos
 
-        setValue("rua", endereco.logradouro ?? "");
+        // aqui atribuimos os valores que retornou do backend para o formulario
+        setValue("rua", endereco.logradouro ?? ""); // 
         setValue("cidade", endereco.localidade ?? "");
         setValue("uf", endereco.uf ?? "");
         setValue("estado", endereco.estado ?? "");
@@ -121,12 +147,15 @@ export const AddressDialog = ({ visible, onHide, onSaved, addressToEdit }: Addre
         life: 3000
       });
     } finally {
-      setLoadingCep(false);
+      setLoadingCep(false); // finalizamos a etapa de carregando cep
     }
   };
 
+  // responsavel por salvar endereço ou editar caso endereço ja exista
   const onSubmit = async (address: IAddress) => {
 
+    // o DD vai puchar automaticamente quando o cara consulta o CEP preenche automaticamente o dd assim nao temos uma forma
+    // de preencher manual ou seja sempre que ele for 0 nao foi preenchido o cep
     if (!address.ddd) {
       toast.current?.show({
         severity: "warn",
@@ -142,15 +171,15 @@ export const AddressDialog = ({ visible, onHide, onSaved, addressToEdit }: Addre
 
       let response;
 
-      if (addressToEdit && addressToEdit.id !== undefined) {
-        response = await AddressService.update( addressToEdit.id, address );
-      } else {
-        response = await AddressService.save(address);
+      if (addressToEdit && addressToEdit.id !== undefined) { // se eu tiver um endereço para editar e ele nao for undefined
+        response = await AddressService.update( addressToEdit.id, address ); // atualizo as informações no backend
+      } else { // caso nao ter um endereço para editar entao eu to cadastrando um novo
+        response = await AddressService.save(address);  // ai eu salvo
       }
 
-      if (response.success) {
-        reset();
-        onSaved();
+      if (response.success) { // se ocorer tudo bem
+        reset(); // limpo os campos
+        onSaved(); // faz a função handleAddressSaved do nosso AddressPage
       } else {
         toast.current?.show({
           severity: "error",

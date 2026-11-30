@@ -11,30 +11,32 @@ import "@/pages/cart-page/style.css";
 import "./style.css";
 
 interface AddressPageProps {
-  checkout?: boolean;
+  checkout?: boolean; // nosso boolean que vai definir se vamos entrar na rota dentro do checkout ou dentro do top menu endereços
 }
 
-// pedir porque fora o loadadres e nao dentor do usefect
+// checkout aqui é porque caso 
 export const AddressPage = ({ checkout = true }: AddressPageProps) => {
   const [addresses, setAddresses] = useState<IAddress[]>([]); // recebe os endereço retornado pelaa api
   const [loading, setLoading] = useState(true); // controla o carregamento da pagina
   const [message, setMessage] = useState(""); // define as mensagems
-  const [addressDialogVisible, setAddressDialogVisible] = useState(false);
-  const [addressToEdit, setAddressToEdit] = useState<IAddress | null>(null);
-  const [valorFrete, setValorFrete] = useState<number | null>(null);
-  const [loadingFrete, setLoadingFrete] = useState(false);
-  const [erroFrete, setErroFrete] = useState(false);
+  const [addressDialogVisible, setAddressDialogVisible] = useState(false); // controla abetura do modal
+  const [addressToEdit, setAddressToEdit] = useState<IAddress | null>(null); // armazena o endereço que sera editado
+  const [valorFrete, setValorFrete] = useState<number | null>(null); // armazena volor do frete
+  const [loadingFrete, setLoadingFrete] = useState(false); // indica se estamos consultando o frete
+  const [erroFrete, setErroFrete] = useState(false); // indica caso de erro no frete
 
   const toast = useRef<Toast>(null);
   const { cart } = useCart();
-  const { delivery, setDelivery } = useCheckout();
-  const [selectedAddressId, setSelectedAddressId] = useState<number | null>( checkout ? delivery?.address.id ?? null : null);
+  const { delivery, setDelivery } = useCheckout(); // armazena o objeto de endereço e valor do frente
+  const [selectedAddressId, setSelectedAddressId] = useState<number | null> ( checkout ? delivery?.address.id ?? null : null);
+  // aqui vamos verificar se jestamos na rota de checkout e se ja tem um objeto de endereço vindo do checkout 
 
   const navigate = useNavigate();
 
-  const totalPrice = cart.reduce((total, item) => total + item.product.price * item.quantity, 0);
-  const totalPedido = totalPrice + (valorFrete ?? 0);
+  const totalPrice = cart.reduce((total, item) => total + item.product.price * item.quantity, 0); // calculo do preco total do carrinho
+  const totalPedido = totalPrice + (valorFrete ?? 0); // calculo do preco total do pedido
 
+  // etapas
   const steps = [
     { label: "Carrinho", icon: "pi pi-shopping-cart" },
     { label: "Endereço", icon: "pi pi-map-marker" },
@@ -44,17 +46,18 @@ export const AddressPage = ({ checkout = true }: AddressPageProps) => {
     { label: "Concluir", icon: "pi pi-check-circle" }
   ];
 
+  // itens distintos no carrinho
   const totalQuantity = cart.length;
 
   const loadAddresses = async () => {
-    setLoading(true);
+    setLoading(true); // indicar que estamos carregando o endereço
     setMessage("");
 
     try {
-      const response = await AddressService.findAll();
+      const response = await AddressService.findAll(); // recebemos todos os endereços
 
       if (response.success && Array.isArray(response.data)) {
-        setAddresses(response.data as IAddress[]);
+        setAddresses(response.data as IAddress[]); // verificamos se deu boa
       } else {
         setMessage("Não foi possível carregar os endereços.");
       }
@@ -67,24 +70,32 @@ export const AddressPage = ({ checkout = true }: AddressPageProps) => {
   };
 
   useEffect(() => {
-    loadAddresses();
+    loadAddresses(); // carrega todos os endereços
   }, [])
 
+  // parte de calcular frete
   useEffect(() => {
-    let active = true;
+    let active = true; 
+    // esse cara vai servir para que uma requisicao antiga nao sobrescreva o resultado de uma mais recente
+    // caso selecionarmos o endereço casa e depois o trabalho caso o endereço casa responder em 3 segundos e o de trabalho em 1
+    // vai mostrar o valor da casa para o endereço do trablho
 
-    setValorFrete(null);
+    // vamos setar tudo como null porque caso o usuario seleciona o endereço da casa e depois selecionar o do trabalho
+    // vamos limpar e parar de mostrar o da casa
+    setValorFrete(null); 
     setErroFrete(false);
     setLoadingFrete(false);
 
-    if (!checkout || selectedAddressId === null) {
+    // nao sem endereço selecionado ou estamos na vendo pela aba de enderço nao fazemos nada 
+    if (!checkout || selectedAddressId === null) { 
       return;
     }
 
-    const loadFrete = async () => {
-      setLoadingFrete(true);
 
-      const response = await AddressService.consultarFrete(selectedAddressId);
+    const loadFrete = async () => {
+      setLoadingFrete(true); // indica que estamos processando o frete
+
+      const response = await AddressService.consultarFrete(selectedAddressId); // consultando frete
 
       if (!active) {
         return;
@@ -92,7 +103,7 @@ export const AddressPage = ({ checkout = true }: AddressPageProps) => {
 
       if (response.success && response.data) {
         const frete = response.data as IFrete;
-        setValorFrete(frete.valorFrete);
+        setValorFrete(frete.valorFrete); 
       } else {
         setErroFrete(true);
       }
@@ -106,12 +117,13 @@ export const AddressPage = ({ checkout = true }: AddressPageProps) => {
     };
 
   }, [selectedAddressId, addresses, checkout]);
+  // aqui vamos recalcular efeito quando trocar o endereço, atualizar a lista de endereço ou trocarmos o modo do checkout
 
   const handleAddressSaved = () => {
-    setDelivery(null);
+    setDelivery(null); // limpa o endereço selecionado e o valor do frete
 
-    setAddressDialogVisible(false);
-    loadAddresses();
+    setAddressDialogVisible(false); // fecha o modal
+    loadAddresses(); // carrega os endereços atualizado
 
     toast.current?.show({
       severity: "success",
@@ -124,6 +136,7 @@ export const AddressPage = ({ checkout = true }: AddressPageProps) => {
 
   };
 
+  // funcao de deletar
   const handleDeleteAddress = async (id: number) => {
     try {
 
@@ -162,6 +175,7 @@ export const AddressPage = ({ checkout = true }: AddressPageProps) => {
 
   };
 
+  // modal bonitinho de ter certeza para apagar um endereço
   const confirmDeleteAddress = (id: number) => {
     confirmDialog({
       message: "Tem certeza de que deseja remover este endereço?",
@@ -174,24 +188,26 @@ export const AddressPage = ({ checkout = true }: AddressPageProps) => {
     });
   };
 
+  // aqui vamos continuar para proxima etapa
   const handleContinue = () => {
 
+    // percoremos o array de endereços e achamos o endereço selecionado para editar
     const selectedAddress = addresses.find(
       address => address.id === selectedAddressId
     );
 
-    if (!selectedAddress || valorFrete === null
+    if (!selectedAddress || valorFrete === null // validacoes basicas
       || loadingFrete || erroFrete
       || loading || message || cart.length === 0) {
       return;
     }
 
-    setDelivery({
+    setDelivery({ // atualizamos nosso delivery com um endereço e valor de frete
       address: selectedAddress,
       valorFrete: valorFrete
     });
 
-    navigate("/checkout/delivery");
+    navigate("/checkout/delivery"); // navegamos para pagina de delivery
   };
 
   return (

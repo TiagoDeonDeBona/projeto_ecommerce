@@ -12,7 +12,10 @@ import "./style.css"
 export const CartPage = () => {
   const { cart, removeFromCart, updateQuantity, clearCart } = useCart();
   const { authenticated, initializing } = useAuth(); // recuperanndo o estado da autenticacao
+  // aqui consegue so explicar denovo desse openAuthDialog que é de abrir o modal delogin e cadastro e authDialogVisible para ver se ele esta aberto ou fechado
   const { openAuthDialog, authDialogVisible } = useOutletContext<LayoutContextType>();
+  // vamos usar esse estado para preservar a intenção do usuario ao continuar, caso ele nao esteja autenticado abrimos o modal de login
+  // e aguardamos ele autenticar, caso ele fechar a pagina de autenticação sem logar cancelamos a solicitacao, caso logar normal endereçamos para proxima pagina
   const [continueCheckout, setContinueCheckout] = useState(false);
   const navigate = useNavigate();
 
@@ -23,8 +26,10 @@ export const CartPage = () => {
     0
   )
 
+  // quantidade de produtos distintos no carrinho
   const totalQuantity = cart.length;
 
+  // etapas superiores
   const steps = [
     { label: "Carrinho", icon: "pi pi-shopping-cart" },
     { label: "Endereço", icon: "pi pi-map-marker" },
@@ -34,6 +39,7 @@ export const CartPage = () => {
     { label: "Concluir", icon: "pi pi-check-circle" }
   ];
 
+  // aqui é tipo o toast so que para confirmar se quer ou nao remover 
   const handleClearCart = () => {
     confirmDialog({
       message: "Tem certeza de que deseja remover todos os produtos do carrinho?",
@@ -46,25 +52,29 @@ export const CartPage = () => {
     });
   };
 
+  // aqui se estiver processando para ver se o usuario esta autenticado ou nao ele retorna vazio 
   const handleContinue = () => {
     if (initializing) return;
 
+    // caso ele estiver autenticado
     if (authenticated) {
-      navigate("/checkout/address");
-    } else {
-      setContinueCheckout(true);
-      openAuthDialog("login");
+      navigate("/checkout/address"); // passa para proxima etapa
+    } else { // se nao 
+      setContinueCheckout(true); // nao entendi
+      openAuthDialog("login"); // abre a tela de login 
     }
   };
 
   useEffect(() => {
+    // se tivermos autenticado e clicou em continuar compra
     if (authenticated && continueCheckout) {
-      setContinueCheckout(false);
-      navigate("/checkout/address");
-    } else if (!authDialogVisible && continueCheckout) {
+      setContinueCheckout(false); // setamos o continuar para off e 
+      navigate("/checkout/address"); // vai para a pagina de endereço
+    } else if (!authDialogVisible && continueCheckout) { // caso ele sair da autenticacao e fechou o modal
       setContinueCheckout(false);
     }
   }, [authenticated, continueCheckout, authDialogVisible, navigate]);
+  // so vai mudar a renderização  caso mudar algum desses valores 
 
   return (
     <main className="cart-page">
