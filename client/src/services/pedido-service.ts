@@ -5,11 +5,9 @@ import { api } from "@/lib/axios";
 const pedidoURL = "/pedidos";
 
 const save = async (pedido: IPedido): Promise<IResponse> => {
-
   let response = {} as IResponse;
 
   try {
-
     const data = await api.post(pedidoURL, pedido);
 
     response = {
@@ -34,31 +32,30 @@ const save = async (pedido: IPedido): Promise<IResponse> => {
 };
 
 const findAll = async (): Promise<IResponse> => {
-    let response = {} as IResponse;
+  let response = {} as IResponse;
 
-    try {
+  try {
+    const data = await api.get(pedidoURL);
 
-        const data = await api.get(pedidoURL);
+    response = {
+      status: data.status,
+      success: true,
+      message: "Pedidos carregados com sucesso!",
+      data: data.data
+    };
 
-        response = {
-            status: data.status,
-            success: true,
-            message: "Pedidos carregados com sucesso!",
-            data: data.data
-        };
+  } catch (err: any) {
 
-    } catch (err: any) {
+    response = {
+      status: err.response?.status,
+      success: false,
+      message: "Falha ao carregar os pedidos.",
+      data: err.response?.data
+    };
 
-        response = {
-            status: err.response?.status,
-            success: false,
-            message: "Falha ao carregar os pedidos.",
-            data: err.response?.data
-        };
+  }
 
-    }
-
-    return response;
+  return response;
 };
 
 const PedidoService = {

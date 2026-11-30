@@ -7,6 +7,7 @@ import { ProductCard } from "@/components/product-card";
 import "./style.css";
 
 export const CategoryPage = () => {
+  // aqui vamos recuperar o id que vai ser passado no approutes
   const { id } = useParams();
 
   const [products, setProducts] = useState<IProduct[] | null>(null);
@@ -18,27 +19,31 @@ export const CategoryPage = () => {
       setProducts(null);
       setMessage("");
 
+      // receber o id da categoria que vou filtrar
       const categoryId = Number(id);
 
+      // valido se é numero inteiro ou se é maior = 0
       if (!Number.isSafeInteger(categoryId) || categoryId <= 0) {
         setMessage("Categoria inválida.");
         setProducts([]);
         return;
       }
 
+      // faço a chamada para o backend trazer tudo que o produto esteja filtrado o categoryID
       const response = await ProductService.findAllProductsByCategoryId(categoryId);
 
+      // caso o nosso IResponse retornar sucess e tiver o array de dados
       if (response.success && Array.isArray(response.data)) {
-        setProducts(response.data as IProduct[]);
+        setProducts(response.data as IProduct[]); // atribuimos aos Products o valor dosdados de resposta
       } else {
         setMessage("Não foi possível carregar os produtos.");
         setProducts([]);
       }
     };
 
-    loadProducts();
+    loadProducts(); // carrega o produto
 
-  }, [id]);
+  }, [id]); // so renderiza novamente caso mudar o ID da categoria
 
   const categoryName = products?.[0]?.category?.name ?? "Produtos da categoria";
 

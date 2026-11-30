@@ -78,6 +78,8 @@ const save = async (address: IAddress): Promise<IResponse> => {
   return response;
 };
 
+// aqui no update vamos receber 2 parametros 1 que vai ser o id do endereço que vamos arrumar
+// e o outro parametro vai ser o endereço
 const update = async (id: number, address: IAddress): Promise<IResponse> => {
   let response = {} as IResponse;
 

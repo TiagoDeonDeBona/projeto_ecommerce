@@ -32,12 +32,15 @@ export const ProductPage = () => {
       setMessage("Carregando produto...");
       const productId = Number(id);
 
+      // verifica se o id é um numero valido
       if (!Number.isSafeInteger(productId) || productId <= 0) {
         setMessage("ID de produto inválido.");
         return;
       }
+      // solicita para o backend os dados conforme feito no service
       const response = await ProductService.findById(productId);
 
+      // verifica o nosso status caso nao encontrado ou nao existir retorna umamessage caso existir retorna o produto
       if (response.status === 204) {
         setMessage("Produto não encontrado.")
       } else if (response.success && response.data) {
@@ -57,12 +60,15 @@ export const ProductPage = () => {
 
     // verificaremos se o produto ja existe no carrinho
     // caso encontrar retorna true caso nao retorna false
+    // verifica se o produto existe aqui poderia usar find tranquilamente
     const existingProduct = cart.some(
       item => item.product.id === product.id
     );
 
+    // adiciona o produto ao carinho
     addToCart(product, quantity);
 
+    // se existir o toast é de quantidade atuaizada
     if (existingProduct) {
       toast.current?.show({
         severity: "info",
@@ -71,7 +77,7 @@ export const ProductPage = () => {
         life: 3000
       });
     } else {
-      // aqui o ? é para mostrarmos somente quando o toast.current for null ou undefined
+      // aqui o ? é para mostrarmos somente quando o toast.current nao for null ou undefined
       toast.current?.show({
         severity: "success", // define o tipo e aparencia da notificacao
         summary: "Produto adicionado!", // define titulo
@@ -81,14 +87,12 @@ export const ProductPage = () => {
     }
   }
 
+  // comprar agora basicamente adiciona o produto no carrinho e vai pra a pagina do carrinho
   const handleBuyNow = () => {
-
     if (!product) {
       return;
     }
-
     addToCart(product, quantity);
-
     navigate("/cart");
   };
 
@@ -108,10 +112,8 @@ export const ProductPage = () => {
 
           <div className="product-page-layout">
 
-            {/* Lado esquerdo e central */}
             <article className="product-page-overview">
 
-              {/* Imagem principal */}
               <div className="product-page-image">
                 <img
                   src={product.imageUrl}
@@ -119,7 +121,6 @@ export const ProductPage = () => {
                 />
               </div>
 
-              {/* Informações do produto */}
               <div className="product-page-details">
 
                 <span className="product-page-brand">
@@ -164,7 +165,6 @@ export const ProductPage = () => {
 
             </article>
 
-            {/* Área de compra */}
             <aside className="product-page-purchase">
 
               <div className="purchase-header">
@@ -181,7 +181,6 @@ export const ProductPage = () => {
                 })}
               </strong>
 
-              {/* Seletor de quantidade */}
               <div className="product-page-quantity">
 
                 <span>Quantidade:</span>
@@ -207,7 +206,6 @@ export const ProductPage = () => {
 
               <div className="purchase-divider"></div>
 
-              {/* Botões preparados para o carrinho */}
               <div className="purchase-actions">
 
                 <button

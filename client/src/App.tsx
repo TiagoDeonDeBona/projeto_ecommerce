@@ -5,7 +5,7 @@ function App() {
 
   return (
     <>
-      <AppRoutes />
+      <AppRoutes /> {/*Vai possuir todo conjunto de rotas vindos do app-routes*/}
     </>
   )
 }

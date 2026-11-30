@@ -1,3 +1,6 @@
+// aqui vai ficar as interfaces que vao servir de contrator para nossas funcoes definindo a estrutura que o objeto deve ter
+// exemplo da api quando recebermos uma resposta vamos tratar ela como se tivesse os seguintes campos do IResponse e assim por interface é semelhante ao do JAVA
+
 export interface IResponse {
     status?: number;
     success?: boolean;

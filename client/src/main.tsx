@@ -13,12 +13,12 @@ import { BrowserRouter } from "react-router-dom";
 
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <BrowserRouter>
-      <PrimeReactProvider>
-        <AuthProvider>
-          <CartProvider>
-            <App />
+  <StrictMode> {/* Componente padrao do react*/}
+    <BrowserRouter> {/*responsavel por disponibilizar o sistema de roteamento para seus componentes ou seja o useNavigate, useParamas, useLocation, Link, Route, Navigate*/} 
+      <PrimeReactProvider> 
+        <AuthProvider> {/*Disponibiliza os estados e funcoes de autenticacao para os componentes filhos*/}
+          <CartProvider>{/*Disponibiliza os estados e funcoes do carrinho para os componentes filhos*/}
+            <App />{/*Filhos*/}
           </CartProvider>
         </AuthProvider>
       </PrimeReactProvider>

@@ -9,6 +9,7 @@ export interface IUserRegister {
     password: string;
 }
 */
+// signup para cadastro que vai receber nosso contrato de user register
 const signup = async (user: IUserRegister): Promise<IResponse> => {
   let response = {} as IResponse;
 
@@ -34,6 +35,13 @@ const signup = async (user: IUserRegister): Promise<IResponse> => {
   return response;
 }
 
+// login que vai receber a interface
+/*
+export interface IUserLogin {
+    username: string;
+    password: string;
+}
+*/
 const login = async (user: IUserLogin): Promise<IResponse> => {
   let response = {} as IResponse;
 

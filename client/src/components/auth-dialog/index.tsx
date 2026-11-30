@@ -15,9 +15,10 @@ import "./style.css";
 // isso é chamado de Uinon Type
 export type AuthDialogMode = "login" | "register";
 
+// vamos receber isso como props porque da mesma forma que foi feito no RegisterForm quem gerencia os estado da janela é o Layout
 interface AuthDialogProps {
-  visible: boolean;
-  onHide: () => void;
+  visible: boolean; // indica se esta visivel
+  onHide: () => void; // funcao responsavel por solicitasr o fechamento da janela
   mode: AuthDialogMode; // aqui vai definir em qual formulario sera exibito
   onModeChange: (mode: AuthDialogMode) => void; // permite alterar o formulario exibido
 }
@@ -30,7 +31,17 @@ export const AuthDialog = ({ visible, onHide, mode, onModeChange }: AuthDialogPr
   const { handleLogin } = useAuth();
   const toast = useRef<Toast>(null);
 
-  const { control, handleSubmit, reset, formState: { errors, isSubmitting }, } = useForm<IUserLogin>({ defaultValues: { username: "", password: "" }, });
+  const {
+    control,
+    handleSubmit,
+    reset, // funcao que vai limpar todos os campos do nosso form utilizamos apos o login para limpar os campos preenchidos
+    formState: { errors, isSubmitting },
+  } = useForm<IUserLogin>({
+    defaultValues: {
+      username: "",
+      password: ""
+    },
+  });
 
   const onSubmit = async (userLogin: IUserLogin) => {
 
@@ -38,15 +49,17 @@ export const AuthDialog = ({ visible, onHide, mode, onModeChange }: AuthDialogPr
 
     try {
 
+      // realiza a requisicao
       const response = await login(userLogin);
 
+      // caso responder com status 200 e se recebermos os dados necessario para configurar a autenticacao
       if (response.status === 200 && response.data) {
+        // como nosso IResponse.data retorna um objeto e dentro desse objeto vai ter o token e o User entao vamos dizer para o TS que a estrutura que aguardamos do nosso response.data vai ser do tipo Authentication Response
+        const authenticationResponse = response.data as AuthenticationResponse;
 
-        const authenticationResponse =
-          response.data as AuthenticationResponse;
+        handleLogin(authenticationResponse); // vamos fazer o handleLogin que vai ser responsavel por salvar no localstorage tudo certinho como vimos antes
 
-        handleLogin(authenticationResponse);
-
+        // retornar um toast de efetuado com sucesso
         toast.current?.show({
           severity: "success",
           summary: "Sucesso",
@@ -54,11 +67,11 @@ export const AuthDialog = ({ visible, onHide, mode, onModeChange }: AuthDialogPr
           life: 3000,
         });
 
-        reset();
-        onHide();
+        reset(); // limpa o formulario
+        onHide(); // executa o callback recebida do layout solicitando o fechamento da janela
 
       } else {
-
+        // caso nao retornamos toast de error
         toast.current?.show({
           severity: "error",
           summary: "Erro",
@@ -69,19 +82,20 @@ export const AuthDialog = ({ visible, onHide, mode, onModeChange }: AuthDialogPr
       }
 
     } catch {
-
+      // caso nao retornamos falha no login
       toast.current?.show({
         severity: "error",
         summary: "Erro",
         detail: "Falha ao efetuar login.",
         life: 3000,
       });
-
+      // execucao de falar que acabou a etapa de login
     } finally {
       setLoading(false);
     }
   };
 
+  // aqui caso cadastrar 
   const handleRegistered = () => {
     toast.current?.show({
       severity: "success",
@@ -179,7 +193,7 @@ export const AuthDialog = ({ visible, onHide, mode, onModeChange }: AuthDialogPr
             />
           </form>
         ) : (
-          <RegisterForm onRegistered={handleRegistered} />
+          <RegisterForm onRegistered={handleRegistered} /> // esse cara vai ser o responsavel que recebemos no nosso RegisterForm que quando clicarmos e registrar muda para tela do login acima
         )}
 
         <div className="auth-switch">
